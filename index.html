@@ -1,0 +1,142 @@
+﻿<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Prompt Generator V6</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🤖 AI 繪圖提示詞生成器 <span class="badge">V6.0 DB版</span></h1>
+            <p>混合輸入模式 | 雙語對照輸出 | 結構化 JSON | 外部詞庫</p>
+        </header>
+        
+        <div class="top-controls">
+            <div class="control-group">
+                <label>👥 角色數量:</label>
+                <input type="number" id="numSubjects" value="1" min="0" max="5">
+                <button class="btn primary" onclick="renderForm()">更新配置</button>
+            </div>
+            <button class="btn success" id="randomizeBtn">✨ 全域隨機靈感 (Randomize All)</button>
+        </div>
+
+        <div class="main-layout">
+            <form id="promptForm">
+                <fieldset>
+                    <legend>🎨 畫風與氛圍 (Global Style)</legend>
+                    <div class="field-grid">
+                        <div class="input-unit full-width">
+                            <label>作品標題 (Title/Subject):</label>
+                            <input type="text" id="title" placeholder="例如：A futuristic city battle">
+                            <div class="field-hint">例：Epic space opera</div>
+                        </div>
+                        <div class="input-unit">
+                            <label>藝術風格 (Genre):</label>
+                            <div class="input-wrap">
+                                <input type="text" id="genre" list="list-genre" placeholder="選擇或輸入...">
+                                <datalist id="list-genre"></datalist>
+                            </div>
+                            <div class="field-hint" id="hint-genre"></div>
+                        </div>
+                        <div class="input-unit">
+                            <label>視覺氛圍 (Vibe):</label>
+                            <div class="input-wrap">
+                                <input type="text" id="vibe" list="list-vibe" placeholder="選擇或輸入...">
+                                <datalist id="list-vibe"></datalist>
+                            </div>
+                            <div class="field-hint" id="hint-vibe"></div>
+                        </div>
+                        <div class="input-unit">
+                            <label>畫質/渲染 (Quality):</label>
+                            <div class="input-wrap">
+                                <input type="text" id="quality" list="list-quality" placeholder="選擇或輸入...">
+                                <datalist id="list-quality"></datalist>
+                            </div>
+                            <div class="field-hint" id="hint-quality"></div>
+                        </div>
+                    </div>
+                </fieldset>
+                
+                <div id="subjectsContainer"></div>
+
+                <fieldset>
+                    <legend>🌍 環境與攝影 (Environment & Camera)</legend>
+                    <div class="field-grid">
+                        <div class="input-unit">
+                            <label>地點 (Location):</label>
+                            <div class="input-wrap">
+                                <input type="text" id="location" list="list-location" placeholder="選擇或輸入...">
+                                <datalist id="list-location"></datalist>
+                            </div>
+                            <div class="field-hint" id="hint-location"></div>
+                        </div>
+                        <div class="input-unit">
+                            <label>光線 (Lighting):</label>
+                            <div class="input-wrap">
+                                <input type="text" id="lighting" list="list-lighting" placeholder="選擇或輸入...">
+                                <datalist id="list-lighting"></datalist>
+                            </div>
+                            <div class="field-hint" id="hint-lighting"></div>
+                        </div>
+                        <div class="input-unit">
+                            <label>鏡頭角度 (Angle):</label>
+                            <div class="input-wrap">
+                                <input type="text" id="angle" list="list-angle" placeholder="選擇或輸入...">
+                                <datalist id="list-angle"></datalist>
+                            </div>
+                            <div class="field-hint" id="hint-angle"></div>
+                        </div>
+                        <div class="input-unit">
+                            <label>鏡頭規格 (Lens):</label>
+                            <div class="input-wrap">
+                                <input type="text" id="lens" list="list-lens" placeholder="選擇或輸入...">
+                                <datalist id="list-lens"></datalist>
+                            </div>
+                            <div class="field-hint" id="hint-lens"></div>
+                        </div>
+                    </div>
+                </fieldset>
+                
+                <button type="submit" class="submit-btn">🚀 生成 Prompt (Generate)</button>
+            </form>
+
+            <div class="sidebar">
+                <div class="output-card">
+                    <div class="card-header">
+                        <span class="tag en">English Prompt (AI用)</span>
+                        <button class="copy-btn" onclick="copyText('out-en')">📋 複製</button>
+                    </div>
+                    <div id="out-en" class="code-box">等待生成...</div>
+                </div>
+
+                <div class="output-card">
+                    <div class="card-header">
+                        <span class="tag zh">中文結構參考</span>
+                        <button class="copy-btn" onclick="copyText('out-zh')">📋 複製</button>
+                    </div>
+                    <div id="out-zh" class="code-box secondary">等待生成...</div>
+                </div>
+
+                <div class="output-card">
+                    <div class="card-header">
+                        <span class="tag json">JSON Data</span>
+                        <button class="copy-btn" onclick="copyText('out-json')">📋 複製</button>
+                    </div>
+                    <div id="out-json" class="code-box json-box">{}</div>
+                </div>
+
+                <div class="history-section">
+                    <div class="card-header">
+                        <h3>📜 歷史紀錄 (History)</h3>
+                        <button class="clear-btn" onclick="clearHistory()">🗑️ 清空</button>
+                    </div>
+                    <div id="historyList"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
