@@ -1,75 +1,172 @@
-﻿body {
-  font-family: system-ui, "Microsoft JhengHei", sans-serif;
-  background: #f8fafc;
-  padding: 20px;
+:root{
+  --bg:#f1f5f9;
+  --card:#ffffff;
+  --border:#e2e8f0;
+  --text:#0f172a;
+  --muted:#475569;
+  --primary:#2563eb;
 }
 
-.container {
-  max-width: 900px;
-  margin: auto;
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:system-ui,"Microsoft JhengHei",sans-serif;
+  background:var(--bg);
+  color:var(--text);
 }
 
-h1 {
-  margin-bottom: 20px;
+.app{
+  max-width:1080px;
+  margin:0 auto;
+  padding:18px;
 }
 
-.ver {
-  font-size: 0.6em;
-  opacity: 0.6;
+.header{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:14px;
+}
+h1{margin:0 0 6px 0; font-size:22px}
+.sub{margin:0; color:var(--muted); font-size:13px}
+
+.badge{
+  font-size:12px;
+  padding:3px 8px;
+  border-radius:999px;
+  background:rgba(37,99,235,.12);
+  color:var(--primary);
+  margin-left:8px;
 }
 
-fieldset {
-  border: 1px solid #cbd5e1;
-  border-radius: 10px;
-  padding: 14px;
-  margin-bottom: 16px;
-  background: #fff;
+.card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:14px;
+  margin-bottom:14px;
+  box-shadow:0 6px 18px rgba(15,23,42,.04);
 }
 
-legend {
-  font-weight: bold;
-  color: #2563eb;
+.label{
+  display:block;
+  font-size:12px;
+  color:var(--muted);
+  margin-bottom:6px;
 }
 
-input, textarea {
-  width: 100%;
-  padding: 8px;
-  margin-top: 8px;
-  border-radius: 6px;
-  border: 1px solid #cbd5e1;
+.input, .textarea{
+  width:100%;
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:10px 10px;
+  outline:none;
+  background:#fff;
+}
+.textarea{min-height:110px; resize:vertical}
+
+.grid2{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+@media (max-width:860px){
+  .grid2{grid-template-columns:1fr}
 }
 
-textarea {
-  min-height: 80px;
+.divider{
+  height:1px;
+  background:var(--border);
+  margin:14px 0;
 }
 
-button {
-  padding: 10px 18px;
-  border-radius: 8px;
-  border: none;
-  background: #2563eb;
-  color: white;
-  font-weight: bold;
-  cursor: pointer;
+.sectionTitle{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin:0 0 10px 0;
+}
+.sectionTitle h2{
+  font-size:16px;
+  margin:0;
+  flex:0 0 auto;
 }
 
-pre {
-  margin-top: 16px;
-  background: #0f172a;
-  color: #38bdf8;
-  padding: 14px;
-  border-radius: 10px;
-  white-space: pre-wrap;
+.row{display:flex; gap:10px; flex-wrap:wrap; align-items:center}
+.actions{margin-top:10px}
+
+.btn{
+  border:none;
+  border-radius:10px;
+  padding:10px 14px;
+  background:var(--primary);
+  color:#fff;
+  font-weight:700;
+  cursor:pointer;
+}
+.btn.ghost{
+  background:#fff;
+  color:var(--text);
+  border:1px solid var(--border);
+  font-weight:600;
 }
 
-/* ===== Lock ===== */
-.lock {
-  cursor: pointer;
-  margin-left: 6px;
-  opacity: 0.3;
+.lock{
+  border:1px solid var(--border);
+  background:#fff;
+  border-radius:10px;
+  padding:6px 10px;
+  cursor:pointer;
+  opacity:.45;
+}
+.lock.locked{
+  opacity:1;
+  border-color:rgba(37,99,235,.35);
+  background:rgba(37,99,235,.08);
+  color:var(--primary);
 }
 
-.lock.locked {
-  opacity: 1;
-  color: #2563eb;
+.subjectCard{
+  border:1px dashed var(--border);
+  border-radius:12px;
+  padding:12px;
+  margin-bottom:10px;
 }
+.subjectHead{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:10px;
+}
+.subjectHead strong{font-size:13px}
+
+.tabs{display:flex; gap:8px; margin:8px 0 10px}
+.tab{
+  border:1px solid var(--border);
+  background:#fff;
+  border-radius:999px;
+  padding:6px 10px;
+  cursor:pointer;
+  color:var(--muted);
+}
+.tab.active{
+  color:var(--primary);
+  border-color:rgba(37,99,235,.35);
+  background:rgba(37,99,235,.08);
+}
+
+.outWrap{position:relative}
+.out{
+  background:#0b1220;
+  color:#38bdf8;
+  border-radius:12px;
+  padding:12px;
+  min-height:160px;
+  white-space:pre-wrap;
+  overflow:auto;
+  border:1px solid rgba(148,163,184,.18);
+}
+.hidden{display:none}
+
+.footer{color:var(--muted); font-size:12px}

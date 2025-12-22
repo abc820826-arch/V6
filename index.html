@@ -1,117 +1,149 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
-  <title>Prompt Builder V10.0.1</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Prompt Generator V10</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <div class="app">
+    <header class="header">
+      <div>
+        <h1>AI Prompt Generator <span class="badge">V10</span></h1>
+        <p class="sub">V9.5 介面手感 + 結構化輸出 + 區塊鎖定 + Random + Negative 自訂</p>
+      </div>
+      <div class="row">
+        <button class="btn ghost" id="btn-lang-zh" type="button">中文</button>
+        <button class="btn ghost" id="btn-lang-en" type="button">English</button>
+      </div>
+    </header>
 
-<div class="container">
+    <section class="card">
+      <div class="grid2">
+        <div>
+          <label class="label">Title / 主題</label>
+          <input id="title" class="input" placeholder="例如：cyberpunk corridor fashion photo / 賽博龐克走廊時尚照" />
+        </div>
+        <div>
+          <label class="label">角色數量</label>
+          <input id="numSubjects" class="input" type="number" min="1" max="4" value="1" />
+        </div>
+      </div>
 
-<h1>Prompt Builder <span class="ver">V10.0.1</span></h1>
+      <div class="divider"></div>
 
-<!-- ===== Style ===== -->
-<fieldset>
-  <legend>
-    🎨 Style
-    <span class="lock" data-lock="style" onclick="toggleLock('style')">🔒</span>
-  </legend>
-  <input id="genre" list="list-genre" placeholder="風格（例如：超寫實攝影）">
-  <datalist id="list-genre"></datalist>
-</fieldset>
+      <!-- Style -->
+      <div class="sectionTitle">
+        <h2>Style</h2>
+        <button class="lock" data-lock="style" type="button" title="Lock Style">🔒</button>
+      </div>
+      <div class="grid2">
+        <div>
+          <label class="label">Genre</label>
+          <input id="genre" class="input" list="list-genre" placeholder="選擇或輸入風格" />
+          <datalist id="list-genre"></datalist>
+        </div>
+        <div>
+          <label class="label">Vibe</label>
+          <input id="vibe" class="input" list="list-vibe" placeholder="選擇或輸入氛圍" />
+          <datalist id="list-vibe"></datalist>
+        </div>
+      </div>
 
-<!-- ===== Character ===== -->
-<fieldset>
-  <legend>
-    🧍 Character
-    <span class="lock" data-lock="character" onclick="toggleLock('character')">🔒</span>
-  </legend>
-  <input id="ethnicity" list="list-ethnicity" placeholder="族裔">
-  <datalist id="list-ethnicity"></datalist>
+      <div class="divider"></div>
 
-  <input id="gender" list="list-gender" placeholder="性別">
-  <datalist id="list-gender"></datalist>
+      <!-- Subjects -->
+      <div class="sectionTitle">
+        <h2>Subjects</h2>
+        <button class="lock" data-lock="character" type="button" title="Lock Character">🔒</button>
+        <button class="lock" data-lock="outfit" type="button" title="Lock Outfit">🔒</button>
+      </div>
+      <div id="subjects"></div>
 
-  <input id="age" list="list-age" placeholder="年齡感">
-  <datalist id="list-age"></datalist>
+      <div class="divider"></div>
 
-  <input id="body" list="list-body" placeholder="體態">
-  <datalist id="list-body"></datalist>
+      <!-- Camera / Environment -->
+      <div class="sectionTitle">
+        <h2>Camera & Environment</h2>
+        <button class="lock" data-lock="camera" type="button" title="Lock Camera">🔒</button>
+        <button class="lock" data-lock="environment" type="button" title="Lock Environment">🔒</button>
+        <button class="lock" data-lock="lighting" type="button" title="Lock Lighting">🔒</button>
+      </div>
 
-  <input id="hair" list="list-hair" placeholder="髮型">
-  <datalist id="list-hair"></datalist>
-</fieldset>
+      <div class="grid2">
+        <div>
+          <label class="label">Angle / Framing（構圖/角度）</label>
+          <input id="angle" class="input" list="list-angle" placeholder="例如：full body shot / 全身" />
+          <datalist id="list-angle"></datalist>
+        </div>
+        <div>
+          <label class="label">Location（場景）</label>
+          <input id="location" class="input" list="list-location" placeholder="例如：cyberpunk city / 賽博龐克城" />
+          <datalist id="list-location"></datalist>
+        </div>
+      </div>
 
-<!-- ===== Outfit ===== -->
-<fieldset>
-  <legend>
-    👗 Outfit
-    <span class="lock" data-lock="outfit" onclick="toggleLock('outfit')">🔒</span>
-  </legend>
-  <input id="outfit" list="list-outfit" placeholder="服裝">
-  <datalist id="list-outfit"></datalist>
-</fieldset>
+      <div class="grid2">
+        <div>
+          <label class="label">Lighting（打光）</label>
+          <input id="lighting" class="input" list="list-lighting" placeholder="例如：cinematic lighting / 電影打光" />
+          <datalist id="list-lighting"></datalist>
+        </div>
+        <div>
+          <label class="label">Quality / Processing（畫質/處理）</label>
+          <input id="quality" class="input" list="list-quality" placeholder="例如：8K, masterpiece..." />
+          <datalist id="list-quality"></datalist>
+        </div>
+      </div>
 
-<!-- ===== Pose ===== -->
-<fieldset>
-  <legend>🕺 Pose & Expression</legend>
-  <input id="pose" list="list-pose" placeholder="姿勢">
-  <datalist id="list-pose"></datalist>
+      <div class="divider"></div>
 
-  <input id="expression" list="list-expression" placeholder="表情">
-  <datalist id="list-expression"></datalist>
-</fieldset>
+      <!-- Free + Negative -->
+      <div class="grid2">
+        <div>
+          <label class="label">Free prompt（自由補充）</label>
+          <textarea id="freeText" class="textarea" placeholder="可混用中文/英文，補充特定細節：衣服、動作、背景、鏡頭參數..."></textarea>
+        </div>
+        <div>
+          <label class="label">Negative（不預設，手動填）</label>
+          <textarea id="negativeText" class="textarea" placeholder="例如：low quality, deformed, extra fingers, text, watermark"></textarea>
+        </div>
+      </div>
 
-<!-- ===== Camera ===== -->
-<fieldset>
-  <legend>
-    📐 Camera
-    <span class="lock" data-lock="camera" onclick="toggleLock('camera')">🔒</span>
-  </legend>
-  <input id="angle" list="list-angle" placeholder="角度">
-  <datalist id="list-angle"></datalist>
+      <div class="row actions">
+        <button class="btn" id="btn-generate" type="button">Generate</button>
+        <button class="btn ghost" id="btn-random" type="button">🎲 Random</button>
+        <button class="btn ghost" id="btn-clearlocks" type="button">Unlock all</button>
+      </div>
+    </section>
 
-  <input id="shot" list="list-shot" placeholder="構圖">
-  <datalist id="list-shot"></datalist>
+    <section class="card">
+      <h2>Output</h2>
+      <div class="tabs">
+        <button class="tab active" data-tab="json" type="button">JSON</button>
+        <button class="tab" data-tab="en" type="button">EN Prompt</button>
+        <button class="tab" data-tab="zh" type="button">ZH Summary</button>
+      </div>
 
-  <input id="lens" list="list-lens" placeholder="鏡頭">
-  <datalist id="list-lens"></datalist>
-</fieldset>
+      <div class="outWrap">
+        <pre id="out-json" class="out"></pre>
+        <pre id="out-en" class="out hidden"></pre>
+        <pre id="out-zh" class="out hidden"></pre>
+      </div>
 
-<!-- ===== Environment ===== -->
-<fieldset>
-  <legend>
-    🌍 Environment
-    <span class="lock" data-lock="environment" onclick="toggleLock('environment')">🔒</span>
-  </legend>
-  <input id="location" list="list-location" placeholder="場景">
-  <datalist id="list-location"></datalist>
-</fieldset>
+      <div class="row">
+        <button class="btn ghost" id="btn-copy-json" type="button">Copy JSON</button>
+        <button class="btn ghost" id="btn-copy-en" type="button">Copy EN</button>
+        <button class="btn ghost" id="btn-copy-zh" type="button">Copy ZH</button>
+      </div>
+    </section>
 
-<!-- ===== Lighting ===== -->
-<fieldset>
-  <legend>
-    💡 Lighting
-    <span class="lock" data-lock="lighting" onclick="toggleLock('lighting')">🔒</span>
-  </legend>
-  <input id="lighting" list="list-lighting" placeholder="打光">
-  <datalist id="list-lighting"></datalist>
-</fieldset>
+    <footer class="footer">
+      <small>提示：區塊鎖定鎖的是「輸出結果」，不是鎖輸入欄位。你仍可改欄位內容，但下一次生成會沿用鎖定區塊的快照。</small>
+    </footer>
+  </div>
 
-<!-- ===== Free ===== -->
-<fieldset>
-  <legend>✍️ Free Description</legend>
-  <textarea id="freeText" placeholder="自由補充（中文 / 英文）"></textarea>
-</fieldset>
-
-<button onclick="generatePrompt()">Generate</button>
-
-<pre id="output"></pre>
-
-</div>
-
-<script src="script.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
