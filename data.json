@@ -1,137 +1,136 @@
 {
-    "genre": [
-        {"en": "Cyberpunk 2077 style", "zh": "賽博龐克 2077"},
-        {"en": "Steampunk aesthetic", "zh": "蒸氣龐克"},
-        {"en": "Studio Ghibli anime style", "zh": "吉卜力動漫風"},
-        {"en": "Makoto Shinkai style", "zh": "新海誠光影風"},
-        {"en": "80s Synthwave vaporwave", "zh": "80年代合成波/蒸汽波"},
-        {"en": "Hyper-realistic photography", "zh": "超寫實攝影"},
-        {"en": "National Geographic photo", "zh": "國家地理雜誌風格"},
-        {"en": "Unreal Engine 5 render", "zh": "UE5 3D渲染"},
-        {"en": "Oil painting by Van Gogh", "zh": "梵谷印象派油畫"},
-        {"en": "Ukiyo-e traditional art", "zh": "日本浮世繪"},
-        {"en": "Noir film style", "zh": "黑色電影風格"},
-        {"en": "Pixar 3D animation", "zh": "皮克斯 3D 動畫"},
-        {"en": "Concept art sketches", "zh": "概念藝術草圖"}
-    ],
-    "vibe": [
-        {"en": "Dystopian and gritty", "zh": "反烏托邦/粗糙感"},
-        {"en": "Ethereal and dreamy", "zh": "空靈夢幻"},
-        {"en": "Dark and ominous", "zh": "黑暗不祥"},
-        {"en": "Vibrant and energetic", "zh": "充滿活力色彩"},
-        {"en": "Peaceful and serene", "zh": "寧靜祥和"},
-        {"en": "Mysterious and foggy", "zh": "神秘迷霧"},
-        {"en": "Romantic and soft", "zh": "浪漫柔和"},
-        {"en": "Chaos and destruction", "zh": "混亂毀滅"}
-    ],
-    "quality": [
-        {"en": "8k resolution, highly detailed", "zh": "8K 解析度/極致細節"},
-        {"en": "Masterpiece, award winning", "zh": "傑作/獲獎作品"},
-        {"en": "Photorealistic, raw photo", "zh": "照片級真實/Raw檔"},
-        {"en": "HDR, sharp focus", "zh": "HDR 高動態範圍/對焦清晰"}
-    ],
-    "lighting": [
-        {"en": "Cinematic lighting", "zh": "電影級打光"},
-        {"en": "Volumetric Tyndall effect", "zh": "體積光/丁達爾效應"},
-        {"en": "Golden hour sunlight", "zh": "黃昏金黃時刻"},
-        {"en": "Blue hour cold tones", "zh": "藍調時刻/冷色調"},
-        {"en": "Rim lighting", "zh": "邊緣光/輪廓光"},
-        {"en": "Butterfly lighting", "zh": "蝴蝶光 (人像美膚)"},
-        {"en": "Rembrandt lighting", "zh": "林布蘭光 (三角光)"},
-        {"en": "Neon flickering lights", "zh": "霓虹閃爍光"},
-        {"en": "Bioluminescent glow", "zh": "生物發光 (螢光)"},
-        {"en": "Softbox studio lighting", "zh": "攝影棚柔光箱"}
-    ],
-    "angle": [
-        {"en": "Eye-level shot", "zh": "水平視角"},
-        {"en": "Low angle hero shot", "zh": "低角度仰拍 (英雄感)"},
-        {"en": "High angle bird's eye view", "zh": "高角度鳥瞰"},
-        {"en": "Dutch angle", "zh": "荷蘭式傾斜 (不安感)"},
-        {"en": "Over-the-shoulder shot", "zh": "過肩鏡頭"},
-        {"en": "Selfie angle", "zh": "自拍視角"},
-        {"en": "Macro close-up", "zh": "微距特寫"}
-    ],
-    "lens": [
-        {"en": "35mm cinematic lens", "zh": "35mm 電影鏡頭 (人文)"},
-        {"en": "85mm f/1.8 portrait lens", "zh": "85mm 人像大光圈"},
-        {"en": "200mm telephoto lens", "zh": "200mm 長焦鏡頭 (壓縮感)"},
-        {"en": "Fisheye lens", "zh": "魚眼鏡頭"},
-        {"en": "Wide-angle lens", "zh": "廣角鏡頭"},
-        {"en": "Bokeh background", "zh": "背景虛化 (散景)"}
-    ],
-    "location": [
-        {"en": "Neon cyberpunk street", "zh": "賽博龐克霓虹街道"},
-        {"en": "Abandoned spaceship corridor", "zh": "廢棄太空船走廊"},
-        {"en": "Magical ancient forest", "zh": "魔法古老森林"},
-        {"en": "Futuristic utopian city", "zh": "未來烏托邦城市"},
-        {"en": "Cozy coffee shop interior", "zh": "溫馨咖啡廳內部"},
-        {"en": "Post-apocalyptic ruins", "zh": "末日廢墟"},
-        {"en": "Underwater coral reef", "zh": "水下珊瑚礁"},
-        {"en": "Snowy mountain peak", "zh": "雪山山頂"},
-        {"en": "Desert dunes at sunset", "zh": "日落沙漠沙丘"}
-    ],
-    "ethnicity": [
-        {"en": "East Asian", "zh": "東亞裔"}, {"en": "Japanese", "zh": "日本人"},
-        {"en": "Nordic Caucasian", "zh": "北歐白人"}, {"en": "African", "zh": "非洲裔"},
-        {"en": "Latina", "zh": "拉丁裔"}, {"en": "Elf", "zh": "精靈族"},
-        {"en": "Cyborg", "zh": "生化人"}, {"en": "Robot", "zh": "機器人"},
-        {"en": "Orc", "zh": "半獸人"}, {"en": "Angel", "zh": "天使"}
-    ],
-    "gender": [
-        {"en": "woman", "zh": "女性"}, {"en": "man", "zh": "男性"},
-        {"en": "girl", "zh": "女孩"}, {"en": "boy", "zh": "男孩"},
-        {"en": "non-binary", "zh": "非二元性別"}, {"en": "android", "zh": "人造人"}
-    ],
-    "hair": [
-        {"en": "long flowing blonde hair", "zh": "飄逸金色長髮"},
-        {"en": "short black bob cut", "zh": "黑色短鮑伯頭"},
-        {"en": "messy brown bun", "zh": "凌亂棕色丸子頭"},
-        {"en": "twin tails with ribbons", "zh": "綁著緞帶的雙馬尾"},
-        {"en": "white silver ponytail", "zh": "銀白馬尾"},
-        {"en": "rainbow colored hair", "zh": "彩虹色頭髮"},
-        {"en": "bald", "zh": "光頭"},
-        {"en": "mohawk hairstyle", "zh": "莫霍克頭 (雞冠頭)"},
-        {"en": "curly red hair", "zh": "紅色捲髮"}
-    ],
-    "figure": [
-        {"en": "slim and elegant", "zh": "苗條優雅"},
-        {"en": "muscular and ripped", "zh": "肌肉發達/線條分明"},
-        {"en": "curvy hourglass figure", "zh": "豐滿沙漏型"},
-        {"en": "petite and cute", "zh": "嬌小可愛"},
-        {"en": "tall and lanky", "zh": "瘦高"},
-        {"en": "chubby and soft", "zh": "圓潤柔軟"},
-        {"en": "plus size model", "zh": "大尺碼模特兒"},
-        {"en": "athletic build", "zh": "運動員體格"}
-    ],
-    "pose": [
-        {"en": "standing confidently", "zh": "自信站立"},
-        {"en": "sitting on a throne", "zh": "坐在寶座上"},
-        {"en": "dynamic action pose", "zh": "動態戰鬥姿勢"},
-        {"en": "looking back over shoulder", "zh": "回眸看鏡頭"},
-        {"en": "floating in mid-air", "zh": "漂浮在空中"},
-        {"en": "kneeling down", "zh": "單膝跪地"},
-        {"en": "running towards camera", "zh": "跑向鏡頭"},
-        {"en": "lying on the grass", "zh": "躺在草地上"}
-    ],
-    "outfit": [
-        {"en": "futuristic techwear suit", "zh": "未來機能風套裝"},
-        {"en": "cyberpunk leather jacket", "zh": "賽博皮革外套"},
-        {"en": "victorian gothic dress", "zh": "維多利亞哥德長裙"},
-        {"en": "tactical military armor", "zh": "戰術軍事裝甲"},
-        {"en": "casual hoodie and jeans", "zh": "休閒帽T牛仔褲"},
-        {"en": "traditional japanese kimono", "zh": "傳統日本和服"},
-        {"en": "elegant evening gown", "zh": "優雅晚禮服"},
-        {"en": "wizard robe", "zh": "巫師長袍"},
-        {"en": "office business suit", "zh": "商務西裝"}
-    ],
-    "expression": [
-        {"en": "expressionless", "zh": "無表情/冷酷"},
-        {"en": "smiling warmly", "zh": "溫暖微笑"},
-        {"en": "smirking mysteriously", "zh": "神秘壞笑"},
-        {"en": "crying with tears", "zh": "哭泣流淚"},
-        {"en": "angry and shouting", "zh": "憤怒吼叫"},
-        {"en": "surprised wide eyes", "zh": "驚訝睜大眼"},
-        {"en": "closed eyes sleeping", "zh": "閉眼睡覺"},
-        {"en": "seductive look", "zh": "誘惑神情"}
-    ]
+  "genre": [
+    {"en": "General anime style", "zh": "一般動漫風格"}, {"en": "Manga illustration", "zh": "漫畫插畫風"},
+    {"en": "Hyper-realistic photography", "zh": "超寫實攝影"}, {"en": "Vintage photo style", "zh": "復古照片風"},
+    {"en": "3D Animation style", "zh": "3D 動畫風"}, {"en": "Cyberpunk 2077", "zh": "賽博龐克 2077"},
+    {"en": "Studio Ghibli", "zh": "吉卜力動漫風"}, {"en": "Makoto Shinkai", "zh": "新海誠光影風"},
+    {"en": "Oil painting", "zh": "油畫風"}, {"en": "Watercolor painting", "zh": "水彩畫風"},
+    {"en": "Ukiyo-e", "zh": "浮世繪"}, {"en": "Pixel art", "zh": "像素藝術"},
+    {"en": "Vaporwave", "zh": "蒸汽波風"}, {"en": "Gothic art", "zh": "哥德藝術風"},
+    {"en": "Renaissance", "zh": "文藝復興風格"}, {"en": "Concept art", "zh": "遊戲概念圖風"},
+    {"en": "Ink wash painting", "zh": "水墨畫風"}, {"en": "Synthwave", "zh": "合成器波風"}
+  ],
+  "vibe": [
+    {"en": "Joyful and Bright", "zh": "歡樂明亮"}, {"en": "Romantic and Dreamy", "zh": "浪漫夢幻"},
+    {"en": "Mysterious and Eerie", "zh": "神秘詭譎"}, {"en": "Cinematic", "zh": "電影感"},
+    {"en": "Dark and Ominous", "zh": "黑暗不祥/末世感"}, {"en": "Ethereal and Otherworldly", "zh": "飄渺空靈"},
+    {"en": "Gritty and Urban", "zh": "冷硬都市感"}, {"en": "Nostalgic and Retro", "zh": "懷舊復古"},
+    {"en": "Minimalist", "zh": "極簡主義"}, {"en": "Vibrant and Colorful", "zh": "鮮艷活力"},
+    {"en": "Melancholic", "zh": "憂鬱感傷"}, {"en": "Serene and Peaceful", "zh": "寧靜祥和"},
+    {"en": "Epic and Grand", "zh": "史詩壯闊"}, {"en": "Glitchy", "zh": "故障藝術感"}
+  ],
+  "accessories": [
+    {"en": "Wire-rimmed glasses", "zh": "細框眼鏡"}, {"en": "Black choker", "zh": "黑色頸圈"},
+    {"en": "Silver necklace", "zh": "銀色項鍊"}, {"en": "Golden earrings", "zh": "金色耳環"},
+    {"en": "Over-ear headphones", "zh": "全罩式耳機"}, {"en": "Mechanical eyepatch", "zh": "機械眼罩"},
+    {"en": "Floral hairpiece", "zh": "花朵髮飾"}, {"en": "Leather gloves", "zh": "皮革手套"},
+    {"en": "Fingerless gloves", "zh": "露指手套"}, {"en": "Silk scarf", "zh": "絲綢圍巾"},
+    {"en": "Beret hat", "zh": "貝雷帽"}, {"en": "Tactical mask", "zh": "戰術面罩"},
+    {"en": "Fox mask", "zh": "狐狸面具"}, {"en": "Gemstone brooch", "zh": "寶石胸針"},
+    {"en": "Katana on back", "zh": "背負武士刀"}, {"en": "Backpack", "zh": "後背包"},
+    {"en": "Lace veil", "zh": "蕾絲面紗"}, {"en": "Cross earrings", "zh": "十字架耳環"},
+    {"en": "Studded belt", "zh": "鉚釘腰帶"}, {"en": "Witch hat", "zh": "巫師帽"}
+  ],
+  "gender": [
+    {"en": "Female", "zh": "女性"}, {"en": "Male", "zh": "男性"}, {"en": "Non-binary", "zh": "非二元性別"}
+  ],
+  "age": [
+    {"en": "Infant", "zh": "嬰兒"}, {"en": "Child", "zh": "兒童"}, 
+    {"en": "Teenager", "zh": "少年/青年"}, {"en": "Young adult", "zh": "成年人"},
+    {"en": "Middle-aged", "zh": "中年"}, {"en": "Elderly", "zh": "老年"}
+  ],
+  "species": [
+    {"en": "Human", "zh": "人類"}, {"en": "Elf", "zh": "精靈"}, 
+    {"en": "Cyborg", "zh": "半機器人"}, {"en": "Demon", "zh": "惡魔"},
+    {"en": "Angel", "zh": "天使"}, {"en": "Vampire", "zh": "吸血鬼"},
+    {"en": "Cat-eared humanoid", "zh": "貓耳人"}, {"en": "Dragon humanoid", "zh": "龍人"},
+    {"en": "Android", "zh": "仿生人"}, {"en": "Fairy", "zh": "小仙子"}
+  ],
+  "ethnicity": [
+    {"en": "East Asian", "zh": "東亞人"}, {"en": "European", "zh": "歐洲人"}, 
+    {"en": "African", "zh": "非洲人"}, {"en": "Middle Eastern", "zh": "中東人"},
+    {"en": "Latin", "zh": "拉丁人"}, {"en": "South Asian", "zh": "南亞人"},
+    {"en": "Nordic", "zh": "北歐人"}, {"en": "North American", "zh": "北美人"},
+    {"en": "South American", "zh": "南美人"}
+  ],
+  "hairStyle": [
+    {"en": "Long straight hair", "zh": "長直髮"}, {"en": "Ponytail", "zh": "馬尾"}, 
+    {"en": "Short bob", "zh": "波波頭"}, {"en": "Twin tails", "zh": "雙馬尾"},
+    {"en": "Pixie cut", "zh": "極短髮"}, {"en": "Curly hair", "zh": "捲髮"},
+    {"en": "Braided pigtails", "zh": "麻花辮"}, {"en": "Bun", "zh": "丸子頭"},
+    {"en": "Undercut", "zh": "側邊削短"}, {"en": "Shoulder-length hair", "zh": "齊肩髮"},
+    {"en": "Messy bedhead", "zh": "凌亂碎髮"}, {"en": "Afro", "zh": "爆炸頭"}
+  ],
+  "hairColor": [
+    {"en": "Jet black", "zh": "烏黑"}, {"en": "Golden blonde", "zh": "金髮"}, 
+    {"en": "Silver white", "zh": "銀白色"}, {"en": "Chestnut brown", "zh": "栗褐"},
+    {"en": "Pastel pink", "zh": "櫻花粉"}, {"en": "Neon green", "zh": "霓虹綠"},
+    {"en": "Deep blue", "zh": "深藍"}, {"en": "Fiery red", "zh": "火紅"},
+    {"en": "Ombre color", "zh": "漸層色"}, {"en": "Rainbow hair", "zh": "彩虹色"}
+  ],
+  "body": [
+    {"en": "Average build", "zh": "中等身材"}, {"en": "Slim", "zh": "苗條"}, 
+    {"en": "Muscular", "zh": "肌肉型"}, {"en": "Athletic", "zh": "運動健美型"},
+    {"en": "Hourglass figure", "zh": "沙漏型身材"}, {"en": "Petite", "zh": "嬌小"},
+    {"en": "Tall and lanky", "zh": "高挑纖瘦"}, {"en": "Plus size", "zh": "豐滿身材"},
+    {"en": "Broad shoulders", "zh": "寬肩體格"}, {"en": "Curvy", "zh": "玲瓏有致"}
+  ],
+  "outfit": [
+    {"en": "Casual wear", "zh": "休閒服"}, {"en": "Techwear", "zh": "機能服"}, 
+    {"en": "Knight armor", "zh": "騎士鎧甲"}, {"en": "White shirt and jeans", "zh": "白襯衫與牛仔褲"},
+    {"en": "School uniform", "zh": "學校制服"}, {"en": "Business suit", "zh": "商務西裝"},
+    {"en": "Summer sundress", "zh": "夏季連身裙"}, {"en": "Bikini", "zh": "比基尼"},
+    {"en": "One-piece swimsuit", "zh": "連身泳裝"}, {"en": "Gothic Lolita", "zh": "哥德蘿莉塔"},
+    {"en": "Japanese Kimono", "zh": "日式和服"}, {"en": "Traditional Hanfu", "zh": "傳統漢服"},
+    {"en": "Cyberpunk jacket", "zh": "賽博龐克外套"}, {"en": "Hoodie and joggers", "zh": "帽T與運動褲"},
+    {"en": "Evening gown", "zh": "晚禮服"}, {"en": "Maid outfit", "zh": "女僕裝"},
+    {"en": "Space suit", "zh": "太空衣"}, {"en": "Lab coat", "zh": "實驗袍"},
+    {"en": "Leather jacket", "zh": "皮夾克"}, {"en": "Tactical vest", "zh": "戰術背心"}
+  ],
+  "pose": [
+    {"en": "Standing naturally", "zh": "自然站立"}, {"en": "Sitting", "zh": "坐姿"}, 
+    {"en": "Running", "zh": "跑步"}, {"en": "Leaning against wall", "zh": "靠在牆邊"},
+    {"en": "Looking over shoulder", "zh": "回眸"}, {"en": "Crouching low", "zh": "蹲姿"},
+    {"en": "Lying on back", "zh": "仰躺"}, {"en": "Stretching arms", "zh": "伸懶腰"},
+    {"en": "Crossing arms", "zh": "雙手交叉胸前"}, {"en": "Adjusting glasses", "zh": "推眼鏡"},
+    {"en": "Waving hand", "zh": "揮手"}, {"en": "Floating in mid-air", "zh": "空中漂浮"},
+    {"en": "Holding a sword", "zh": "持劍姿態"}, {"en": "Peace sign", "zh": "比耶手勢"}
+  ],
+  "expression": [
+    {"en": "Warm smile", "zh": "暖心微笑"}, {"en": "Cool and aloof", "zh": "高冷冷酷"}, 
+    {"en": "Sad", "zh": "悲傷"}, {"en": "Angry and frowning", "zh": "憤怒皺眉"},
+    {"en": "Surprised and eyes wide", "zh": "驚訝瞪大眼"}, {"en": "Blushing and shy", "zh": "臉紅害羞"},
+    {"en": "Mischievous smirk", "zh": "壞笑/惡作劇"}, {"en": "Expressionless", "zh": "面無表情"},
+    {"en": "Wink", "zh": "眨眼"}, {"en": "Determined and serious", "zh": "眼神堅毅"},
+    {"en": "Sleepy and yawning", "zh": "睏倦打哈欠"}, {"en": "Pouting", "zh": "噘嘴"}
+  ],
+  "location": [
+    {"en": "City street", "zh": "城市街道"}, {"en": "Forest", "zh": "森林"}, 
+    {"en": "Cyberpunk city", "zh": "賽博龐克城"}, {"en": "Cozy bedroom", "zh": "溫馨臥室"},
+    {"en": "Modern office", "zh": "現代辦公室"}, {"en": "Tropical beach", "zh": "熱帶海邊"},
+    {"en": "Snowy mountain top", "zh": "雪山頂"}, {"en": "Library with bookshelves", "zh": "圖書館"},
+    {"en": "Traditional classroom", "zh": "傳統教室"}, {"en": "Coffee shop", "zh": "咖啡廳"},
+    {"en": "Ancient ruins", "zh": "古代遺跡"}, {"en": "Undersea kingdom", "zh": "海底王國"},
+    {"en": "Rooftop garden", "zh": "屋頂花園"}, {"en": "Space station interior", "zh": "太空站內部"}
+  ],
+  "lighting": [
+    {"en": "Cinematic lighting", "zh": "電影打光"}, {"en": "Golden hour", "zh": "黃昏金光"}, 
+    {"en": "Neon", "zh": "霓虹光"}, {"en": "Soft natural light", "zh": "柔和自然光"},
+    {"en": "Rembrandt lighting", "zh": "林布蘭光/側光"}, {"en": "Backlighting", "zh": "逆光"},
+    {"en": "Dramatic shadows", "zh": "戲劇性陰影"}, {"en": "Volumetric lighting", "zh": "體積光/丁達爾效應"},
+    {"en": "Moonlight", "zh": "月光"}, {"en": "Harsh sunlight", "zh": "強烈陽光"},
+    {"en": "Rim lighting", "zh": "輪廓光"}, {"en": "Candlelight", "zh": "燭光"}
+  ],
+  "quality": [
+    {"en": "8k resolution", "zh": "8K 解析度"}, {"en": "Masterpiece", "zh": "傑作"}, 
+    {"en": "Highly detailed", "zh": "極致細節"}, {"en": "Best quality", "zh": "最高品質"},
+    {"en": "UHD", "zh": "超高清"}, {"en": "Photorealistic", "zh": "寫實化細節"},
+    {"en": "Ray tracing", "zh": "光線追蹤"}
+  ],
+  "angle": [
+    {"en": "Eye-level", "zh": "平視"}, {"en": "Close-up", "zh": "特寫"}, 
+    {"en": "Full body shot", "zh": "全身"}, {"en": "Low angle / Bird's eye view", "zh": "俯視/鳥瞰"},
+    {"en": "High angle / Worm's eye view", "zh": "仰視/虫瞻"}, {"en": "Medium shot", "zh": "中景"},
+    {"en": "Side view", "zh": "側面"}, {"en": "Extreme close-up", "zh": "局部極致特寫"}
+  ]
 }
