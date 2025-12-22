@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI Prompt Generator V10</title>
+  <title>AI Prompt Generator V10.1</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <div class="app">
     <header class="header">
       <div>
-        <h1>AI Prompt Generator <span class="badge">V10</span></h1>
-        <p class="sub">V9.5 介面手感 + 結構化輸出 + 區塊鎖定 + Random + Negative 自訂</p>
+        <h1>AI Prompt Generator <span class="badge">V10.1</span></h1>
+        <p class="sub" id="ui-subtitle">V9.5 介面手感 + 結構化輸出 + 區塊鎖定 + Random + Negative 自訂</p>
       </div>
       <div class="row">
         <button class="btn ghost" id="btn-lang-zh" type="button">中文</button>
@@ -22,30 +22,29 @@
     <section class="card">
       <div class="grid2">
         <div>
-          <label class="label">Title / 主題</label>
-          <input id="title" class="input" placeholder="例如：cyberpunk corridor fashion photo / 賽博龐克走廊時尚照" />
+          <label class="label" id="ui-label-title">Title / 主題</label>
+          <input id="title" class="input" placeholder="例如：cyberpunk corridor / 賽博龐克走廊" />
         </div>
         <div>
-          <label class="label">角色數量</label>
+          <label class="label" id="ui-label-num">角色數量</label>
           <input id="numSubjects" class="input" type="number" min="1" max="4" value="1" />
         </div>
       </div>
 
       <div class="divider"></div>
 
-      <!-- Style -->
       <div class="sectionTitle">
-        <h2>Style</h2>
+        <h2 id="ui-sec-style">風格設定 (Style)</h2>
         <button class="lock" data-lock="style" type="button" title="Lock Style">🔒</button>
       </div>
       <div class="grid2">
         <div>
-          <label class="label">Genre</label>
+          <label class="label" id="ui-label-genre">風格 (Genre)</label>
           <input id="genre" class="input" list="list-genre" placeholder="選擇或輸入風格" />
           <datalist id="list-genre"></datalist>
         </div>
         <div>
-          <label class="label">Vibe</label>
+          <label class="label" id="ui-label-vibe">氛圍 (Vibe)</label>
           <input id="vibe" class="input" list="list-vibe" placeholder="選擇或輸入氛圍" />
           <datalist id="list-vibe"></datalist>
         </div>
@@ -53,32 +52,28 @@
 
       <div class="divider"></div>
 
-      <!-- Subjects -->
       <div class="sectionTitle">
-        <h2>Subjects</h2>
+        <h2 id="ui-sec-subjects">角色細節 (Subjects)</h2>
         <button class="lock" data-lock="character" type="button" title="Lock Character">🔒</button>
-        <button class="lock" data-lock="outfit" type="button" title="Lock Outfit">🔒</button>
       </div>
       <div id="subjects"></div>
 
       <div class="divider"></div>
 
-      <!-- Camera / Environment -->
       <div class="sectionTitle">
-        <h2>Camera & Environment</h2>
+        <h2 id="ui-sec-camera">鏡頭與環境 (Camera & Environment)</h2>
         <button class="lock" data-lock="camera" type="button" title="Lock Camera">🔒</button>
         <button class="lock" data-lock="environment" type="button" title="Lock Environment">🔒</button>
-        <button class="lock" data-lock="lighting" type="button" title="Lock Lighting">🔒</button>
       </div>
 
       <div class="grid2">
         <div>
-          <label class="label">Angle / Framing（構圖/角度）</label>
+          <label class="label" id="ui-label-angle">構圖角度 (Angle / Framing)</label>
           <input id="angle" class="input" list="list-angle" placeholder="例如：full body shot / 全身" />
           <datalist id="list-angle"></datalist>
         </div>
         <div>
-          <label class="label">Location（場景）</label>
+          <label class="label" id="ui-label-location">場景地點 (Location)</label>
           <input id="location" class="input" list="list-location" placeholder="例如：cyberpunk city / 賽博龐克城" />
           <datalist id="list-location"></datalist>
         </div>
@@ -86,12 +81,12 @@
 
       <div class="grid2">
         <div>
-          <label class="label">Lighting（打光）</label>
+          <label class="label" id="ui-label-lighting">光影打光 (Lighting)</label>
           <input id="lighting" class="input" list="list-lighting" placeholder="例如：cinematic lighting / 電影打光" />
           <datalist id="list-lighting"></datalist>
         </div>
         <div>
-          <label class="label">Quality / Processing（畫質/處理）</label>
+          <label class="label" id="ui-label-quality">畫質處理 (Quality / Processing)</label>
           <input id="quality" class="input" list="list-quality" placeholder="例如：8K, masterpiece..." />
           <datalist id="list-quality"></datalist>
         </div>
@@ -99,31 +94,30 @@
 
       <div class="divider"></div>
 
-      <!-- Free + Negative -->
       <div class="grid2">
         <div>
-          <label class="label">Free prompt（自由補充）</label>
-          <textarea id="freeText" class="textarea" placeholder="可混用中文/英文，補充特定細節：衣服、動作、背景、鏡頭參數..."></textarea>
+          <label class="label" id="ui-label-free">自由補充 (Free prompt)</label>
+          <textarea id="freeText" class="textarea" placeholder="補充特定細節..."></textarea>
         </div>
         <div>
-          <label class="label">Negative（不預設，手動填）</label>
-          <textarea id="negativeText" class="textarea" placeholder="例如：low quality, deformed, extra fingers, text, watermark"></textarea>
+          <label class="label" id="ui-label-negative">負面提示詞 (Negative)</label>
+          <textarea id="negativeText" class="textarea" placeholder="例如：low quality, deformed..."></textarea>
         </div>
       </div>
 
       <div class="row actions">
-        <button class="btn" id="btn-generate" type="button">Generate</button>
-        <button class="btn ghost" id="btn-random" type="button">🎲 Random</button>
-        <button class="btn ghost" id="btn-clearlocks" type="button">Unlock all</button>
+        <button class="btn" id="btn-generate" type="button">立即生成 (Generate)</button>
+        <button class="btn ghost" id="btn-random" type="button">🎲 隨機靈感 (Random)</button>
+        <button class="btn ghost" id="btn-clearlocks" type="button">解除鎖定 (Unlock all)</button>
       </div>
     </section>
 
     <section class="card">
-      <h2>Output</h2>
+      <h2 id="ui-sec-output">輸出結果 (Output)</h2>
       <div class="tabs">
         <button class="tab active" data-tab="json" type="button">JSON</button>
         <button class="tab" data-tab="en" type="button">EN Prompt</button>
-        <button class="tab" data-tab="zh" type="button">ZH Summary</button>
+        <button class="tab" data-tab="zh" type="button">中文結構參考</button>
       </div>
 
       <div class="outWrap">
@@ -133,17 +127,12 @@
       </div>
 
       <div class="row">
-        <button class="btn ghost" id="btn-copy-json" type="button">Copy JSON</button>
-        <button class="btn ghost" id="btn-copy-en" type="button">Copy EN</button>
-        <button class="btn ghost" id="btn-copy-zh" type="button">Copy ZH</button>
+        <button class="btn ghost" id="btn-copy-json" type="button">複製 JSON</button>
+        <button class="btn ghost" id="btn-copy-en" type="button">複製 EN</button>
+        <button class="btn ghost" id="btn-copy-zh" type="button">複製 中文</button>
       </div>
     </section>
-
-    <footer class="footer">
-      <small>提示：區塊鎖定鎖的是「輸出結果」，不是鎖輸入欄位。你仍可改欄位內容，但下一次生成會沿用鎖定區塊的快照。</small>
-    </footer>
   </div>
-
   <script src="script.js"></script>
 </body>
 </html>

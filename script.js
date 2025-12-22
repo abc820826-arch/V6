@@ -1,75 +1,78 @@
 /* =========================================================
-   V10.1 STABLE - 語系與角色選單完全修復版
+   V10.1 STABLE - 完整標題中文化版
    ========================================================= */
 
 let DICTIONARY = {};
 let UI_LANG = "zh"; 
 
-// 定義符合 JSON 要求的角色欄位
+// 角色欄位定義
 const SUBJECT_FIELDS = ["ethnicity", "gender", "body", "pose", "outfit", "expression"];
 
-// 介面文字定義 (補齊中文介面設定) [解決問題 1]
+// [修正 1] 介面文字完全中文化定義
 const UI_TEXT = {
   zh: {
-    title: "主題",
-    subNum: "角色數量",
-    style: "風格設定",
-    subjects: "角色細節",
-    cameraEnv: "鏡頭與環境",
-    free: "自由補充",
-    negative: "負面提示詞",
-    btnGen: "立即生成",
-    btnRand: "🎲 隨機靈感",
-    btnUnlock: "解鎖全部",
+    subtitle: "V9.5 介面手感 + 結構化輸出 + 區塊鎖定 + 隨機 + 負面自訂",
+    labelTitle: "主題 (Title)",
+    labelNum: "角色數量",
+    secStyle: "風格設定 (Style)",
+    labelGenre: "風格 (Genre)",
+    labelVibe: "氛圍 (Vibe)",
+    secSubjects: "角色細節 (Subjects)",
+    secCamera: "鏡頭與環境 (Camera & Environment)",
+    labelAngle: "構圖角度 (Angle)",
+    labelLocation: "場景地點 (Location)",
+    labelLighting: "光影打光 (Lighting)",
+    labelQuality: "畫質處理 (Quality)",
+    labelFree: "自由補充 (Free prompt)",
+    labelNegative: "負面提示詞 (Negative)",
+    btnGen: "立即生成 (Generate)",
+    btnRand: "🎲 隨機靈感 (Random)",
+    btnUnlock: "解除鎖定 (Unlock all)",
+    secOutput: "輸出結果 (Output)",
     labels: {
-      genre: "風格 (Genre)",
-      vibe: "氛圍 (Vibe)",
-      angle: "構圖角度 (Angle)",
-      location: "場景地點 (Location)",
-      lighting: "光影打光 (Lighting)",
-      quality: "畫質處理 (Quality)"
+      ethnicity: "族裔", gender: "性別", body: "身材", 
+      pose: "動作", outfit: "服裝", expression: "表情"
     }
   },
   en: {
-    title: "Title",
-    subNum: "Subject Count",
-    style: "Style Settings",
-    subjects: "Subjects Detail",
-    cameraEnv: "Camera & Environment",
-    free: "Free Prompt",
-    negative: "Negative",
-    btnGen: "Generate",
+    subtitle: "V9.5 UX + Structured Output + Block Lock + Random + Negative",
+    labelTitle: "Title",
+    labelNum: "Subject Count",
+    secStyle: "Style Settings",
+    labelGenre: "Genre",
+    labelVibe: "Vibe",
+    secSubjects: "Subjects Detail",
+    secCamera: "Camera & Environment",
+    labelAngle: "Angle / Framing",
+    labelLocation: "Location",
+    labelLighting: "Lighting",
+    labelQuality: "Quality / Processing",
+    labelFree: "Free prompt",
+    labelNegative: "Negative",
+    btnGen: "Generate Now",
     btnRand: "🎲 Random",
     btnUnlock: "Unlock all",
+    secOutput: "Output Result",
     labels: {
-      genre: "Genre",
-      vibe: "Vibe",
-      angle: "Angle / Framing",
-      location: "Location",
-      lighting: "Lighting",
-      quality: "Quality / Processing"
+      ethnicity: "Ethnicity", gender: "Gender", body: "Body", 
+      pose: "Pose", outfit: "Outfit", expression: "Expression"
     }
   }
 };
 
-// 鎖定狀態快照
 const BLOCK_LOCK = { style: false, character: false, camera: false, environment: false };
 const LOCKED_DATA = { style: null, subjects: null, camera: null, environment: null };
-
 const $ = id => document.getElementById(id);
 
-/* ---------- 初始化 ---------- */
 async function init() {
   try {
     const res = await fetch("data.json");
     DICTIONARY = await res.json();
-    
     setupEventListeners();
-    renderSubjects(); 
     updateUIContent(); 
     generate();
   } catch (err) {
-    console.error("初始化失敗，請檢查 data.json:", err);
+    console.error("初始化失敗:", err);
   }
 }
 
@@ -103,37 +106,37 @@ function setupEventListeners() {
   };
 }
 
-/* ---------- 語系與選單管理 ---------- */
-
 function switchLanguage(lang) {
   UI_LANG = lang;
   updateUIContent();
-  renderSubjects(); // 重新渲染角色區塊以套用語系 [解決問題 2]
-  generate();
+  generate(); 
 }
 
+// [修正 2] 負責刷新所有標題文字與下拉選單
 function updateUIContent() {
   const t = UI_TEXT[UI_LANG];
   
-  // 更新靜態標籤文字 [解決問題 1]
-  document.querySelector("label[for='title']").innerText = t.title;
-  document.querySelector("label[for='numSubjects']").innerText = t.subNum;
-  document.querySelector("#style-h2").innerText = t.style;
-  document.querySelector("#subjects-h2").innerText = t.subjects;
-  document.querySelector("#camera-h2").innerText = t.cameraEnv;
-  
-  // 更新功能鍵標籤
+  // 更新主要標題
+  $("ui-subtitle").innerText = t.subtitle;
+  $("ui-label-title").innerText = t.labelTitle;
+  $("ui-label-num").innerText = t.labelNum;
+  $("ui-sec-style").innerText = t.secStyle;
+  $("ui-label-genre").innerText = t.labelGenre;
+  $("ui-label-vibe").innerText = t.labelVibe;
+  $("ui-sec-subjects").innerText = t.secSubjects;
+  $("ui-sec-camera").innerText = t.secCamera;
+  $("ui-label-angle").innerText = t.labelAngle;
+  $("ui-label-location").innerText = t.labelLocation;
+  $("ui-label-lighting").innerText = t.labelLighting;
+  $("ui-label-quality").innerText = t.labelQuality;
+  $("ui-label-free").innerText = t.labelFree;
+  $("ui-label-negative").innerText = t.labelNegative;
   $("btn-generate").innerText = t.btnGen;
   $("btn-random").innerText = t.btnRand;
   $("btn-clearlocks").innerText = t.btnUnlock;
+  $("ui-sec-output").innerText = t.secOutput;
 
-  // 更新所有特定輸入框標籤
-  for (const key in t.labels) {
-    const labelEl = document.querySelector(`label[for='${key}']`);
-    if (labelEl) labelEl.innerText = t.labels[key];
-  }
-
-  // 更新所有 datalist (下拉選單中文) [解決問題 1]
+  // 更新 datalist
   for (const key in DICTIONARY) {
     const dl = $(`list-${key}`);
     if (dl) {
@@ -142,13 +145,26 @@ function updateUIContent() {
         .join("");
     }
   }
+  
+  // 重要：切換語系時重新渲染角色欄位，標籤才會變中文 [解決問題 2]
+  renderSubjects();
 }
 
 function renderSubjects() {
   const wrap = $("subjects");
   const num = Math.max(1, Math.min(4, parseInt($("numSubjects").value || 1)));
-  wrap.innerHTML = "";
+  const t = UI_TEXT[UI_LANG];
+  
+  // 紀錄目前輸入的值，避免重新渲染後消失
+  const savedValues = {};
+  for (let i = 0; i < 4; i++) {
+    SUBJECT_FIELDS.forEach(f => {
+      const el = $(`sub-${i}-${f}`);
+      if (el) savedValues[`sub-${i}-${f}`] = el.value;
+    });
+  }
 
+  wrap.innerHTML = "";
   for (let i = 0; i < num; i++) {
     const card = document.createElement("div");
     card.className = "subjectCard";
@@ -157,21 +173,25 @@ function renderSubjects() {
       <div class="grid2">
         ${SUBJECT_FIELDS.map(field => `
           <div>
-            <label class="label">${field}</label>
-            <input id="sub-${i}-${field}" class="input" list="list-${field}" placeholder="選取或輸入...">
+            <label class="label">${t.labels[field] || field}</label>
+            <input id="sub-${i}-${field}" class="input" list="list-${field}" placeholder="...">
           </div>
         `).join("")}
       </div>
     `;
     wrap.appendChild(card);
+    
+    // 寫回原本的值
+    SUBJECT_FIELDS.forEach(f => {
+      const el = $(`sub-${i}-${f}`);
+      if (el && savedValues[`sub-${i}-${f}`]) el.value = savedValues[`sub-${i}-${f}`];
+    });
   }
 }
 
-/* ---------- 生成與輸出 (中英雙語輸出) [解決問題 3] ---------- */
-
+// [修正 3] 輸出邏輯優化（含中文翻譯還原）
 function generate() {
   const num = parseInt($("numSubjects").value || 1);
-  
   const currentSubjects = [];
   for (let i = 0; i < num; i++) {
     let subObj = {};
@@ -202,38 +222,35 @@ function generate() {
   checkLock('camera', currentData.camera, 'camera');
   checkLock('environment', currentData.environment, 'environment');
 
-  // 更新介面輸出
   $("out-json").textContent = JSON.stringify(finalOutput, null, 2);
   
-  // 英文 Prompt 拼接 (將輸入值對應回 DICTIONARY 的英文)
-  const getEn = (key, val) => {
+  // 生成英文 Prompt 時，嘗試尋找對應的英文鍵值
+  const findEn = (key, val) => {
     if (!val) return "";
-    const item = DICTIONARY[key]?.find(i => i.zh === val || i.en === val);
-    return item ? item.en : val;
+    const entry = DICTIONARY[key]?.find(i => i.zh === val || i.en === val);
+    return entry ? entry.en : val;
   };
 
   const enParts = [
-    getEn("genre", finalOutput.style.genre),
-    getEn("vibe", finalOutput.style.vibe),
-    getEn("angle", finalOutput.camera.angle),
-    getEn("location", finalOutput.environment.location),
-    getEn("lighting", finalOutput.environment.lighting),
-    getEn("quality", finalOutput.camera.processing)
+    findEn("genre", finalOutput.style.genre),
+    findEn("vibe", finalOutput.style.vibe),
+    findEn("angle", finalOutput.camera.angle),
+    findEn("location", finalOutput.environment.location),
+    findEn("lighting", finalOutput.environment.lighting),
+    findEn("quality", finalOutput.camera.processing)
   ];
-  
+
   finalOutput.subjects.forEach(s => {
-    SUBJECT_FIELDS.forEach(f => enParts.push(getEn(f, s[f])));
+    SUBJECT_FIELDS.forEach(f => enParts.push(findEn(f, s[f])));
   });
-  
+
   if($("freeText").value) enParts.push($("freeText").value);
   $("out-en").textContent = enParts.filter(Boolean).join(", ");
 
-  // 中文摘要版本
-  const zhSummary = `【主題】: ${finalOutput.title}\n【風格】: ${finalOutput.style.genre} (${finalOutput.style.vibe})\n【環境】: ${finalOutput.environment.location} / ${finalOutput.camera.angle}\n【品質】: ${finalOutput.camera.processing}`;
+  // 中文版本摘要 [解決問題 3]
+  const zhSummary = `【標題】: ${finalOutput.title}\n【風格】: ${finalOutput.style.genre} (${finalOutput.style.vibe})\n【環境】: ${finalOutput.environment.location} / ${finalOutput.camera.angle}\n【打光】: ${finalOutput.environment.lighting}`;
   $("out-zh").textContent = zhSummary;
 }
-
-/* ---------- 其他功能 ---------- */
 
 function randomize() {
   const pick = (key) => {
@@ -245,7 +262,10 @@ function randomize() {
     $("genre").value = pick("genre");
     $("vibe").value = pick("vibe");
   }
-  if (!BLOCK_LOCK.camera) $("angle").value = pick("angle");
+  if (!BLOCK_LOCK.camera) {
+    $("angle").value = pick("angle");
+    $("quality").value = pick("quality");
+  }
   if (!BLOCK_LOCK.environment) {
     $("location").value = pick("location");
     $("lighting").value = pick("lighting");
