@@ -1,27 +1,16 @@
 /* =========================================================
-   V10 修正版：結構化輸出與鎖定邏輯
+   V10 STABLE - 結構化輸出與語系完全修復版
    ========================================================= */
 
 let DICTIONARY = {};
-let UI_LANG = "zh"; // 預設語系
+let UI_LANG = "zh"; 
 
-// 嚴格定義 Subject 內部欄位，需對應要求的 JSON 格式
+// 定義符合 JSON 要求的角色欄位
 const SUBJECT_FIELDS = ["ethnicity", "gender", "body", "pose", "outfit", "expression"];
 
-// 鎖定狀態與快照存儲
-const BLOCK_LOCK = {
-  style: false,
-  character: false,
-  camera: false,
-  environment: false
-};
-
-const LOCKED_DATA = {
-  style: null,
-  subjects: null,
-  camera: null,
-  environment: null
-};
+// 鎖定狀態快照 (儲存完整的物件結構)
+const BLOCK_LOCK = { style: false, character: false, camera: false, environment: false };
+const LOCKED_DATA = { style: null, subjects: null, camera: null, environment: null };
 
 const $ = id => document.getElementById(id);
 
@@ -31,51 +20,61 @@ async function init() {
     const res = await fetch("data.json");
     DICTIONARY = await res.json();
     
-    // 初始化 UI
-    renderSubjects();
-    updateDatalists();
-    
-    // 綁定語系切換 [修正問題 1]
-    $("btn-lang-zh").onclick = () => switchLanguage("zh");
-    $("btn-lang-en").onclick = () => switchLanguage("en");
-
-    // 綁定按鈕功能
-    $("btn-generate").onclick = generate;
-    $("btn-random").onclick = randomize;
-    $("btn-clearlocks").onclick = unlockAll;
-
-    // 監聽角色數量變化
-    $("numSubjects").oninput = () => {
-      renderSubjects();
-      updateDatalists();
-    };
-
-    // 鎖定按鈕事件
-    document.querySelectorAll(".lock").forEach(btn => {
-      btn.onclick = () => {
-        const type = btn.dataset.lock;
-        BLOCK_LOCK[type] = !BLOCK_LOCK[type];
-        btn.classList.toggle("locked", BLOCK_LOCK[type]);
-      };
-    });
-
+    setupEventListeners();
+    renderSubjects(); // 初始化角色欄位
+    updateUIContent(); // 初始化選單內容
     generate();
   } catch (err) {
-    console.error("初始化失敗:", err);
+    console.error("初始化失敗，請檢查 data.json:", err);
   }
 }
 
-/* ---------- 功能函式 ---------- */
+function setupEventListeners() {
+  // 語系切換
+  $("btn-lang-zh").onclick = () => switchLanguage("zh");
+  $("btn-lang-en").onclick = () => switchLanguage("en");
+
+  // 功能按鈕
+  $("btn-generate").onclick = generate;
+  $("btn-random").onclick = randomize;
+  $("btn-clearlocks").onclick = unlockAll;
+
+  // 頁籤切換
+  document.querySelectorAll(".tab").forEach(tab => {
+    tab.onclick = () => {
+      document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+      document.querySelectorAll(".out").forEach(o => o.classList.add("hidden"));
+      tab.classList.add("active");
+      $(`out-${tab.dataset.tab}`).classList.remove("hidden");
+    };
+  });
+
+  // 鎖定按鈕
+  document.querySelectorAll(".lock").forEach(btn => {
+    btn.onclick = () => {
+      const type = btn.dataset.lock;
+      BLOCK_LOCK[type] = !BLOCK_LOCK[type];
+      btn.classList.toggle("locked", BLOCK_LOCK[type]);
+    };
+  });
+
+  // 角色數量監聽
+  $("numSubjects").oninput = () => {
+    renderSubjects();
+    updateUIContent();
+  };
+}
+
+/* ---------- 語系與選單管理 ---------- */
 
 function switchLanguage(lang) {
   UI_LANG = lang;
-  updateDatalists();
-  // 重新渲染 Subject 以更新 Placeholder 文字
-  renderSubjects();
-  updateDatalists();
+  updateUIContent();
+  generate(); // 切換語系後同步更新輸出內容
 }
 
-function updateDatalists() {
+function updateUIContent() {
+  // 更新所有 datalist
   for (const key in DICTIONARY) {
     const dl = $(`list-${key}`);
     if (dl) {
@@ -100,7 +99,7 @@ function renderSubjects() {
         ${SUBJECT_FIELDS.map(field => `
           <div>
             <label class="label">${field}</label>
-            <input id="sub-${i}-${field}" class="input" list="list-${field}" placeholder="${UI_LANG === 'zh' ? '選擇' : 'Select'} ${field}">
+            <input id="sub-${i}-${field}" class="input" list="list-${field}" placeholder="Select ${field}">
           </div>
         `).join("")}
       </div>
@@ -109,23 +108,25 @@ function renderSubjects() {
   }
 }
 
-function unlockAll() {
-  for (const key in BLOCK_LOCK) {
-    BLOCK_LOCK[key] = false;
-    LOCKED_DATA[key] = null;
-  }
-  document.querySelectorAll(".lock").forEach(b => b.classList.remove("locked"));
-}
-
-/* ---------- 核心生成邏輯 [修正問題 2, 3, 4] ---------- */
+/* ---------- 生成邏輯 (符合指定格式) ---------- */
 
 function generate() {
+  const num = parseInt($("numSubjects").value || 1);
+  
+  // 1. 抓取當前 UI 數據
+  const currentSubjects = [];
+  for (let i = 0; i < num; i++) {
+    let subObj = {};
+    SUBJECT_FIELDS.forEach(f => subObj[f] = $(`sub-${i}-${f}`)?.value || "");
+    currentSubjects.push(subObj);
+  }
+
   const currentData = {
     title: $("title").value,
-    subjects: [],
+    subjects: currentSubjects,
     camera: {
       angle: $("angle").value,
-      lens: "", // 介面目前無此欄位，預留
+      lens: "", // 介面暫無，預留
       processing: $("quality").value
     },
     environment: {
@@ -138,82 +139,52 @@ function generate() {
     }
   };
 
-  // 抓取 Subject 資料
-  const num = parseInt($("numSubjects").value || 1);
-  for (let i = 0; i < num; i++) {
-    let obj = {};
-    SUBJECT_FIELDS.forEach(f => obj[f] = $(`sub-${i}-${f}`)?.value || "");
-    currentData.subjects.push(obj);
-  }
-
-  // 處理鎖定邏輯：如果沒鎖，存入快照；如果鎖了，從快照讀取
+  // 2. 處理鎖定邏輯 (如果鎖定則沿用舊數據)
   const finalOutput = { title: currentData.title };
 
-  // Style 區塊
-  if (BLOCK_LOCK.style && LOCKED_DATA.style) {
-    finalOutput.style = LOCKED_DATA.style;
-  } else {
-    finalOutput.style = currentData.style;
-    LOCKED_DATA.style = JSON.parse(JSON.stringify(currentData.style));
-  }
+  const checkLock = (key, data, lockKey) => {
+    if (BLOCK_LOCK[lockKey] && LOCKED_DATA[key]) {
+      finalOutput[key] = LOCKED_DATA[key];
+    } else {
+      finalOutput[key] = data;
+      LOCKED_DATA[key] = JSON.parse(JSON.stringify(data));
+    }
+  };
 
-  // Character (Subjects) 區塊
-  if (BLOCK_LOCK.character && LOCKED_DATA.subjects) {
-    finalOutput.subjects = LOCKED_DATA.subjects;
-  } else {
-    finalOutput.subjects = currentData.subjects;
-    LOCKED_DATA.subjects = JSON.parse(JSON.stringify(currentData.subjects));
-  }
+  checkLock('style', currentData.style, 'style');
+  checkLock('subjects', currentData.subjects, 'character');
+  checkLock('camera', currentData.camera, 'camera');
+  checkLock('environment', currentData.environment, 'environment');
 
-  // Camera 區塊
-  if (BLOCK_LOCK.camera && LOCKED_DATA.camera) {
-    finalOutput.camera = LOCKED_DATA.camera;
-  } else {
-    finalOutput.camera = currentData.camera;
-    LOCKED_DATA.camera = JSON.parse(JSON.stringify(currentData.camera));
-  }
-
-  // Environment 區塊
-  if (BLOCK_LOCK.environment && LOCKED_DATA.environment) {
-    finalOutput.environment = LOCKED_DATA.environment;
-  } else {
-    finalOutput.environment = currentData.environment;
-    LOCKED_DATA.environment = JSON.parse(JSON.stringify(currentData.environment));
-  }
-
-  // 更新介面輸出
+  // 3. 更新介面輸出 [解決問題 2, 4]
   $("out-json").textContent = JSON.stringify(finalOutput, null, 2);
   
-  // 產生純文字 Prompt (僅供預覽)
-  const flatPrompt = [
-    finalOutput.style.genre,
-    finalOutput.style.vibe,
-    finalOutput.camera.angle,
-    finalOutput.environment.location
-  ].filter(Boolean).join(", ");
-  $("out-en").textContent = flatPrompt;
-  $("out-zh").textContent = "已更新 JSON 格式輸出";
+  // 英文 Prompt 拼接
+  const enParts = [finalOutput.style.genre, finalOutput.style.vibe, finalOutput.camera.angle];
+  finalOutput.subjects.forEach(s => enParts.push(...Object.values(s)));
+  $("out-en").textContent = enParts.filter(Boolean).join(", ");
+
+  // 中文摘要
+  $("out-zh").textContent = `標題: ${finalOutput.title}\n風格: ${finalOutput.style.genre}\n場景: ${finalOutput.environment.location}`;
 }
+
+/* ---------- 隨機與解鎖 ---------- */
 
 function randomize() {
   const pick = (key) => {
     const list = DICTIONARY[key];
-    if (!list) return "";
-    return list[Math.floor(Math.random() * list.length)][UI_LANG];
+    return list ? list[Math.floor(Math.random() * list.length)][UI_LANG] : "";
   };
 
-  // 僅針對未鎖定的欄位進行隨機
   if (!BLOCK_LOCK.style) {
     $("genre").value = pick("genre");
     $("vibe").value = pick("vibe");
   }
-  
   if (!BLOCK_LOCK.camera) $("angle").value = pick("angle");
   if (!BLOCK_LOCK.environment) {
     $("location").value = pick("location");
     $("lighting").value = pick("lighting");
   }
-
   if (!BLOCK_LOCK.character) {
     const num = parseInt($("numSubjects").value || 1);
     for (let i = 0; i < num; i++) {
@@ -223,8 +194,12 @@ function randomize() {
       });
     }
   }
-
   generate();
+}
+
+function unlockAll() {
+  Object.keys(BLOCK_LOCK).forEach(k => BLOCK_LOCK[k] = false);
+  document.querySelectorAll(".lock").forEach(b => b.classList.remove("locked"));
 }
 
 window.onload = init;
